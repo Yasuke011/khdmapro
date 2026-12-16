@@ -1,0 +1,27 @@
+# Legacy backup checkpoints (replaced by Git)
+checkpoint-*/
+
+# Dependencies
+node_modules/
+
+# Temporary / test artifacts
+_harness*.html
+_shot*.html
+*.tmp
+*.temp
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.local
+secrets.json
+config.local.*

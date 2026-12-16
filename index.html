@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="site_title">KhedmaPro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:'#101D30',emerald:'#16845B',muted:'#737B85',cream:'#F7F7F2'}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261216r9">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="site-header" id="siteHeader">
+      <div class="nav-inner">
+        <div class="nav-start">
+          <a class="wordmark" href="#home" aria-label="KhedmaPro">
+            <span class="wordmark-name">KhedmaPro</span>
+          </a>
+        </div>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="#jobs" data-i18n="nav_jobs">المناصب</a>
+          <a class="nav-link" href="#how" data-i18n="nav_how">كيفاش كنخدمو</a>
+          <a class="nav-link" href="#about" data-i18n="nav_about">علينا</a>
+        </nav>
+        <div class="nav-end">
+          
+          <div class="lang-select">
+            <button type="button" class="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" onclick="toggleLangMenu(event,this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span class="lang-current">AR</span>
+            </button>
+            <div class="lang-menu" role="listbox" aria-label="Language" hidden>
+              <button type="button" class="lang-option" data-lang="ar" role="option" aria-selected="false" onclick="selectLang('ar')"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>العربية</span><span class="lang-code">AR</span></button>
+              <button type="button" class="lang-option" data-lang="fr" role="option" aria-selected="false" onclick="selectLang('fr')"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Français</span><span class="lang-code">FR</span></button>
+              <button type="button" class="lang-option" data-lang="en" role="option" aria-selected="false" onclick="selectLang('en')"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>English</span><span class="lang-code">EN</span></button>
+            </div>
+          </div>
+        <button type="button" class="nav-menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navPanel" onclick="toggleNavMenu(event,this)">
+          <span></span><span></span><span></span>
+        </button>
+        </div>
+      </div>
+      <div class="nav-panel" id="navPanel" hidden>
+        <nav class="nav-panel-links" aria-label="Mobile navigation">
+          <a class="nav-panel-item" href="#home" onclick="closeNavMenu()" data-i18n="nav_home">الرئيسية</a>
+          <a class="nav-panel-item" href="#jobs" onclick="closeNavMenu()" data-i18n="nav_jobs">المناصب</a>
+          <a class="nav-panel-item" href="#how" onclick="closeNavMenu()" data-i18n="nav_how">كيفاش كنخدمو</a>
+          <a class="nav-panel-item" href="#about" onclick="closeNavMenu()" data-i18n="nav_about">علينا</a>
+        </nav>
+        <h3 class="nav-panel-title" data-i18n="menu_title">ابحث عن فرصة</h3>
+        <div class="nav-search-inner">
+          <div class="panel-field panel-keyword">
+            <div class="nav-search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+              <input id="searchInput" type="search" oninput="render()" onkeydown="navSearchEnter(event)" data-i18n-placeholder="search_ph" placeholder="قلب: محاسب، مصمم، سائق، ممرض..." aria-label="Search jobs">
+            </div>
+          </div>
+          <div class="panel-row2">
+          <div class="panel-field">
+            <select id="navCity" onchange="setFilterValue('filterCity',this.value);render()" aria-label="City">
+              <option value="all" data-i18n="all_cities">جميع المدن</option>
+              <option>الدار البيضاء</option><option>الرباط</option><option>طنجة</option><option>مراكش</option><option>أكادير</option><option>فاس</option>
+            </select>
+          </div>
+          <div class="panel-field">
+            <select id="navType" onchange="setFilterValue('filterType',this.value);render()" aria-label="Contract type">
+              <option value="all" data-i18n="all_types">كل الأنواع</option>
+              <option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option>
+            </select>
+          </div>
+          </div>
+          <button type="button" class="btn btn-primary panel-submit" onclick="submitNavSearch()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+            <span data-i18n="btn_search">بحث</span>
+          </button>
+        </div>
+        <div class="nav-panel-list">
+          <button type="button" class="nav-panel-item" onclick="closeNavMenu();showFav()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <span data-i18n="saved">المحفوظة</span>
+            <svg class="nav-panel-chev flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="nav-panel-item" onclick="closeNavMenu();openMyApps()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span data-i18n="my_apps">طلباتي</span>
+            <svg class="nav-panel-chev flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-bg-img" id="heroBgImg" src="assets/hero.jpg" alt=""
+         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=2000&q=80&auto=format&fit=crop'">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <span class="hero-pill" data-i18n="hero_label">لقى فرصتك الجاية</span>
+    <h1><span data-i18n="hero_title">المستقبل ديالك كيبدا هنا.</span></h1>
+    <p class="hero-lead" data-i18n="hero_sub">شركات مغربية كتنشر مناصب شاغرة بالصالير والشهادات المطلوبة. قلب، قارن، ودفع الـCV ديالك فدقيقة — بلا وسيط.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#jobs">
+        <span data-i18n="btn_find_jobs">شوف المناصب</span>
+        <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <button type="button" class="btn btn-outline hero-cta-ghost" onclick="openPublish()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+        <span data-i18n="btn_for_employers">أنا شركة</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats" aria-label="Platform statistics">
+  <div class="wrap">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat"><div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="stat-num" id="statCities" data-count="0">0</span></div><span class="stat-label" data-i18n="stat_cities">مدينة مشمولة</span></div>
+      <div class="stat"><div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="7" rx="2"/></svg></span><span class="stat-num" id="statJobs" data-count="0">0</span></div><span class="stat-label" data-i18n="stat_jobs">منصب شاغر حالياً</span></div>
+      <div class="stat"><div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="stat-num" id="statCompanies" data-count="0">0</span></div><span class="stat-label" data-i18n="stat_companies">شركة كتنشر هنا</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section" id="categories" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="dash-title" data-i18n="cat_title">استكشف المجالات</h2>
+      </div>
+      <button type="button" class="head-link" onclick="filterCat('all')">
+        <span data-i18n="view_all_cats">عرض جميع المجالات</span>
+        <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="cat-grid">
+      <button class="cat-card reveal" onclick="filterCat('informatique')">
+        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <span class="cat-text"><span class="cat-name" data-i18n="cat_info">معلوميات</span>
+        <span class="cat-count"><span id="catCount-informatique">0</span> <span data-i18n="jobs_count">منصب شاغر</span></span></span>
+        <span class="cat-arrow"><svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+      <button class="cat-card reveal" onclick="filterCat('commerce')">
+        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <span class="cat-text"><span class="cat-name" data-i18n="cat_com">تجارة / بيع</span>
+        <span class="cat-count"><span id="catCount-commerce">0</span> <span data-i18n="jobs_count">منصب شاغر</span></span></span>
+        <span class="cat-arrow"><svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+      <button class="cat-card reveal" onclick="filterCat('sante')">
+        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+        <span class="cat-text"><span class="cat-name" data-i18n="cat_health">صحة</span>
+        <span class="cat-count"><span id="catCount-sante">0</span> <span data-i18n="jobs_count">منصب شاغر</span></span></span>
+        <span class="cat-arrow"><svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+      <button class="cat-card reveal" onclick="filterCat('autre')">
+        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <span class="cat-text"><span class="cat-name" data-i18n="cat_other">أخرى</span>
+        <span class="cat-count"><span id="catCount-autre">0</span> <span data-i18n="jobs_count">منصب شاغر</span></span></span>
+        <span class="cat-arrow"><svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOB BROWSING ============ -->
+<section class="section" id="jobs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2 id="listTitle" class="dash-title" data-i18n="all_jobs">جميع المناصب الشاغرة</h2>
+        <p data-i18n="jobs_sub">تصفح المناصب المتاحة وقارن بالصالير والشهادة المطلوبة.</p>
+      </div>
+      <div class="jobs-head-actions">
+        <div class="results-count"><span id="listCount">0</span> <span class="text-muted">·</span> <span id="countTotal">0</span> <span class="text-muted" data-i18n="total_jobs">في المجموع</span></div>
+        <button class="saved-btn" id="savedBtn" onclick="toggleSavedView()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span data-i18n="saved">المحفوظة</span> (<span id="favCount">0</span>)
+        </button>
+        <div class="sort-field">
+          <select class="sort-select" id="sortBy" onchange="render()" aria-label="Sort">
+            <option value="featured" data-i18n="sort_featured">المميزة أولاً</option>
+            <option value="salary-desc" data-i18n="sort_salary_desc">الصالير: من الأعلى</option>
+            <option value="salary-asc" data-i18n="sort_salary_asc">الصالير: من الأقل</option>
+            <option value="newest" data-i18n="sort_newest">الأحدث</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-outline filter-toggle-btn" id="filterToggleBtn" onclick="toggleFilters()" aria-expanded="false" aria-controls="filtersPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+      <span data-i18n="filters_title">الفلاتر</span>
+    </button>
+
+    <div class="filters-bar reveal" id="filtersPanel" aria-label="Filters">
+      <div class="filter-field">
+        <label for="filterCategory" data-i18n="f_category">المجال</label>
+        <select id="filterCategory" onchange="setCategoryFilter(this.value)">
+          <option value="all" data-i18n="all_cats">جميع المجالات</option>
+          <option value="informatique" data-i18n="cat_info">معلوميات</option>
+          <option value="commerce" data-i18n="cat_com">تجارة / بيع</option>
+          <option value="sante" data-i18n="cat_health">صحة</option>
+          <option value="autre" data-i18n="cat_other">أخرى</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filterCity" data-i18n="f_city">المدينة</label>
+        <select id="filterCity" onchange="render()">
+          <option value="all" data-i18n="all_cities">جميع المدن</option>
+          <option>الدار البيضاء</option><option>الرباط</option><option>طنجة</option><option>مراكش</option><option>أكادير</option><option>فاس</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filterSalary" data-i18n="f_salary">الصالير</label>
+        <select id="filterSalary" onchange="render()">
+          <option value="all" data-i18n="all_salaries">جميع الصاليرات</option>
+          <option value="0-4000" data-i18n="sal1">أقل من 4000 درهم</option>
+          <option value="4000-8000" data-i18n="sal2">4000 - 8000 درهم</option>
+          <option value="8000-15000" data-i18n="sal3">8000 - 15000 درهم</option>
+          <option value="15000-100000" data-i18n="sal4">أكثر من 15000 درهم</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filterType" data-i18n="f_contract">نوع العقد</label>
+        <select id="filterType" onchange="render()">
+          <option value="all" data-i18n="all_types">كل الأنواع</option>
+          <option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filterMode" data-i18n="p_mode">طريقة العمل</label>
+        <select id="filterMode" onchange="render()">
+          <option value="all" data-i18n="f_mode_all">جميع الأنماط</option>
+          <option>حضوري</option><option>عن بعد</option><option>مختلط</option>
+        </select>
+      </div>
+      <button type="button" class="btn-ghost filters-reset" onclick="resetFilters()" data-i18n="btn_reset_short">إعادة تعيين</button>
+    </div>
+
+    <div id="grid" class="jobs-grid"></div>
+    <div id="empty" class="empty hidden">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <h3 data-i18n="empty_title">لم نجد أي منصب</h3>
+      <p data-i18n="empty_sub">جرّب مدينة أخرى أو صالير آخر، ولا عاود تعيين الفلاتر.</p>
+      <button class="btn btn-outline" style="margin-top:18px" onclick="resetFilters()" data-i18n="btn_reset">إعادة تعيين الفلاتر</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow" data-i18n="how_label">كيفاش كنخدمو</span>
+        <h2 data-i18n="how_title">ثلاث خطوات بسيطة</h2>
+      </div>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="how1_t">لقى فرصتك</span></h3>
+        <p data-i18n="how1_d">قلّب بالمدينة، الصالير، والمجال. شوف الشهادات والمستوى المطلوب قبل ما تدفع.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span data-i18n="how2_t">جهّز طلبك</span></h3>
+        <p data-i18n="how2_d">عمّر سميتك، نمرتك، وطلّع الـCV ديالك PDF ولا صورة. كتوصل للشركة مباشرة عبر واتساب والإيميل.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="how3_t">تواصل مع الشركات</span></h3>
+        <p data-i18n="how3_d">إلا عجبهم البروفايل ديالك، الشركة كتعيّط ليك فواتساب ولا إيميل للمقابلة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div>
+        <span class="eyebrow" data-i18n="about_label">علينا</span>
+        <h2 data-i18n="about_title">توظيف مغربي، بلا تعقيدات.</h2>
+        <p data-i18n="about_d">KhedmaPro كيجمع المناصب الشاغرة من شركات مغربية فبلاصة وحدة — بالصالير، نوع العقد، والشهادة المطلوبة واضحين من الأول. بلا وسطاء، بلا رسوم على الباحثين عن عمل.</p>
+      </div>
+      <ul class="about-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="about_p1">صاليرات ونوع العقد معروضين فكل منصب</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="about_p2">الطلب كيوصل الشركة عبر واتساب والإيميل</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="about_p3">النشر للشركات مجاني</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMPLOYER CTA ============ -->
+<section class="section" id="employers" style="padding-top:0">
+  <div class="wrap">
+    <div class="employer reveal">
+      <div>
+        <span class="eyebrow" data-i18n="emp_label">للشركات</span>
+        <h2 data-i18n="emp_title">لقى المرشح الجاي ديالك.</h2>
+        <p data-i18n="emp_d">انشر منصبك بالصالير والشهادة المطلوبة، واستقبل الطلبات بالـCV مباشرة فواتساب والإيميل ديالك.</p>
+        <div style="margin-top:26px"><button class="btn btn-primary" onclick="openPublish()"><span data-i18n="btn_post_job">انشر منصب</span>
+          <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="employer-side">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="emp_p1">النشر مجاني وكياخد دقيقة وحدة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="emp_p2">المرشحون كيوصلوك بالشهادة والتجربة ديالهم</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="emp_p3">بلا وسطاء وبلا عمولات</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="#home"><span><span class="wordmark-name">KhedmaPro</span><br><span class="wordmark-sub" data-i18n="logo_sub">لقى خدمتك</span></span></a>
+        <p class="footer-desc" data-i18n="footer_desc">مناصب شاغرة من شركات مغربية، بالصالير والشهادات المطلوبة — ودفع الـCV فدقيقة.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_seekers">الباحثون عن عمل</h4>
+        <ul class="footer-links">
+          <li><a href="#jobs" data-i18n="nav_jobs">المناصب</a></li>
+          <li><a href="#categories" data-i18n="cat_label">المجالات</a></li>
+          <li><button onclick="showFav()" data-i18n="saved">المحفوظة</button></li>
+          <li><button onclick="openMyApps()" data-i18n="my_apps">طلباتي</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot_employers">الشركات</h4>
+        <ul class="footer-links">
+          <li><button onclick="openPublish()" data-i18n="btn_post_job">انشر منصب</button></li>
+          <li><a href="#employers" data-i18n="emp_label">للشركات</a></li>
+          <li><a href="#how" data-i18n="nav_how">كيفاش كنخدمو</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot_platform">المنصة</h4>
+        <ul class="footer-links">
+          <li><a href="#about" data-i18n="nav_about">علينا</a></li>
+          <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer_rights">© 2026 KhedmaPro المغرب. جميع الحقوق محفوظة.</span>
+      <span data-i18n="footer_slogan">خدمتك كتسناك</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="modal-panel" style="max-width:680px">
+    <div class="modal-head">
+      <div style="display:flex;gap:14px;align-items:center;min-width:0">
+        <span class="logo-box" style="width:56px;height:56px"><span id="d-logo-fallback"></span><img id="d-logo" alt="" onerror="this.style.display='none'"></span>
+        <div style="min-width:0"><h2 id="d-title"></h2><p id="d-company" class="text-muted" style="margin:2px 0 0;font-weight:700"></p></div>
+      </div>
+      <button class="close-btn" onclick="closeDetail()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="tag-row" style="margin-top:0">
+        <span id="d-type" class="tag"></span><span id="d-mode" class="tag"></span><span id="d-city" class="tag"></span><span id="d-cat" class="tag"></span>
+      </div>
+      <div class="detail-salary" style="margin-top:18px">
+        <div><div class="lbl" data-i18n="salary_label">الصالير الشهري</div><div class="val" id="d-salary"></div></div>
+        <div><div class="lbl" data-i18n="deadline_label">آخر أجل</div><div id="d-deadline" style="font-weight:800"></div></div>
+      </div>
+      <h3 class="detail-sec" data-i18n="desc_title">وصف المنصب</h3>
+      <p id="d-desc" class="text-muted" style="margin:0;line-height:1.75"></p>
+      <h3 class="detail-sec" data-i18n="req_title">الشهادات والمستوى المطلوب</h3>
+      <div id="d-req" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+      <h3 class="detail-sec" data-i18n="skills_title">المهارات</h3>
+      <div id="d-skills" class="skill-row" style="margin-top:0"></div>
+      <div class="contact-box">
+        <div><span data-i18n="contact_phone">واتساب</span>: <b id="d-phone" dir="ltr"></b></div>
+        <div><span data-i18n="contact_email">الإيميل</span>: <a id="d-email" href="#"></a></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+        <button class="btn btn-primary" style="flex:1;padding:14px" onclick="openApply()" data-i18n="btn_apply">دفع الـCV ديالي لهاد المنصب</button>
+        <button class="bookmark-btn" id="detailFavBtn" style="width:48px;height:48px;border-radius:9px" onclick="toggleFavFromDetail()" aria-label="Save job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+      </div>
+      <p class="warn-box" data-i18n="warn">نصيحة: عمرك ما تخلّص باش تخدم. أي شركة طلبات منك فلوس قبل المقابلة راه نصّابة.</p>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div id="applyModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-panel" style="max-width:560px">
+    <div class="modal-head">
+      <h2><span data-i18n="apply_title">دفع الطلب</span> — <span id="applyJobTitle"></span></h2>
+      <button class="close-btn" onclick="closeApply()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="submitApplication(event)" class="form-grid">
+        <div><label class="flabel" for="a-name" data-i18n="f_name">الاسم الكامل *</label><input id="a-name" required data-i18n-placeholder="f_name_ph" placeholder="مثال: سارة العلوي"></div>
+        <div class="form-2">
+          <div><label class="flabel" for="a-phone" data-i18n="f_phone">رقم واتساب *</label><input id="a-phone" required placeholder="0612345678" dir="ltr"></div>
+          <div><label class="flabel" for="a-email" data-i18n="f_email">الإيميل</label><input id="a-email" type="email" placeholder="exemple@gmail.com" dir="ltr"></div>
+        </div>
+        <div class="form-2">
+          <div><label class="flabel" for="a-level" data-i18n="f_level">المستوى الدراسي / الشهادة ديالك *</label><select id="a-level"><option>Bac</option><option>Bac+2 - DUT / BTS</option><option>Licence - Bac+3</option><option>Master - Bac+5</option><option>دبلوم مهني OFPPT</option><option>بدون شهادة - تجربة</option></select></div>
+          <div><label class="flabel" for="a-exp" data-i18n="f_exp">سنوات التجربة</label><select id="a-exp"><option>بدون تجربة</option><option>أقل من سنة</option><option>1 - 3 سنوات</option><option>3 - 5 سنوات</option><option>أكثر من 5 سنوات</option></select></div>
+        </div>
+        <div><label class="flabel" for="a-cv" data-i18n="f_cv">الـCV ديالك (PDF ولا صورة) *</label><input id="a-cv" type="file" accept=".pdf,.doc,.docx,image/*" onchange="previewCV(event)" required><p id="cvName" style="font-size:12.5px;color:var(--emerald);font-weight:800;margin:6px 0 0"></p></div>
+        <div><label class="flabel" for="a-msg" data-i18n="f_msg">رسالة للشركة</label><textarea id="a-msg" rows="3" data-i18n-placeholder="f_msg_ph" placeholder="أنا متحمس(ة) لهاد المنصب حيت..."></textarea></div>
+        <button class="btn btn-primary" style="width:100%;padding:14px" data-i18n="btn_send">صيفط الطلب ديالي</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLISH MODAL -->
+<div id="publishModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-panel" style="max-width:720px">
+    <div class="modal-head">
+      <h2 data-i18n="pub_title">انشر منصب شاغر — للشركات</h2>
+      <button class="close-btn" onclick="closePublish()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="addJob(event)" class="form-grid">
+        <div class="form-2">
+          <div><label class="flabel" for="p-company" data-i18n="p_company">اسم الشركة *</label><input id="p-company" required placeholder="Atlas Tech"></div>
+          <div><label class="flabel" for="p-title" data-i18n="p_job">اسم المنصب *</label><input id="p-title" required data-i18n-placeholder="p_job_ph" placeholder="مثال: محاسب"></div>
+        </div>
+        <div class="form-2">
+          <div><label class="flabel" for="p-cat" data-i18n="p_field">المجال *</label><select id="p-cat"><option value="informatique" data-i18n="cat_info">معلوميات</option><option value="commerce" data-i18n="cat_com">تجارة / بيع</option><option value="sante" data-i18n="cat_health">صحة</option><option value="autre" data-i18n="cat_other">أخرى</option></select></div>
+          <div><label class="flabel" for="p-city" data-i18n="p_city">المدينة *</label><input id="p-city" required placeholder="طنجة"></div>
+        </div>
+        <div class="form-3">
+          <div><label class="flabel" for="p-salary" data-i18n="p_salary">الصالير (درهم/شهر) *</label><input id="p-salary" type="number" min="0" required placeholder="6000"></div>
+          <div><label class="flabel" for="p-type" data-i18n="p_type">نوع العقد *</label><select id="p-type"><option>CDI</option><option>CDD</option><option>Stage</option><option>Freelance</option></select></div>
+          <div><label class="flabel" for="p-mode" data-i18n="p_mode">طريقة العمل</label><select id="p-mode"><option>حضوري</option><option>عن بعد</option><option>مختلط</option></select></div>
+        </div>
+        <div class="form-2">
+          <div><label class="flabel" for="p-diploma" data-i18n="p_diploma">الشهادة المطلوبة *</label><select id="p-diploma"><option>Bac</option><option>Bac+2</option><option>Licence - Bac+3</option><option>Master - Bac+5</option><option>دبلوم OFPPT</option><option>بدون شهادة</option></select></div>
+          <div><label class="flabel" for="p-level" data-i18n="p_level">المستوى المطلوب</label><select id="p-level"><option>مبتدئ - بدون تجربة</option><option>متوسط - 1-3 سنوات</option><option>محترف - +3 سنوات</option></select></div>
+        </div>
+        <div><label class="flabel" for="p-skills" data-i18n="p_skills">المهارات المطلوبة</label><input id="p-skills" placeholder="Excel, التواصل"></div>
+        <div><label class="flabel" for="p-desc" data-i18n="p_desc">وصف المنصب *</label><textarea id="p-desc" rows="3" required></textarea></div>
+        <div class="form-2">
+          <div><label class="flabel" for="p-phone" data-i18n="p_phone">رقم واتساب الشركة *</label><input id="p-phone" required placeholder="0612345678" dir="ltr"></div>
+          <div><label class="flabel" for="p-email" data-i18n="p_email">إيميل الشركة *</label><input id="p-email" type="email" required placeholder="contact@entreprise.ma" dir="ltr"></div>
+        </div>
+        <div class="form-2">
+          <div><label class="flabel" for="p-deadline" data-i18n="p_deadline">آخر أجل</label><input id="p-deadline" type="date"></div>
+          <div><label class="flabel" for="p-logo" data-i18n="p_logo">لوغو الشركة (رابط)</label><input id="p-logo" placeholder="https://..." dir="ltr"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:14px" data-i18n="p_submit">نشر المنصب الآن</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MY APPS -->
+<div id="myAppsModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-panel" style="max-width:560px">
+    <div class="modal-head">
+      <h2 data-i18n="my_apps_title">طلباتي</h2>
+      <button class="close-btn" onclick="closeMyApps()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal-body"><div id="myAppsList"></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js?v=20261216r9"></script>
+<script src="animations.js?v=20261216r9"></script>
+</body>
+</html>
